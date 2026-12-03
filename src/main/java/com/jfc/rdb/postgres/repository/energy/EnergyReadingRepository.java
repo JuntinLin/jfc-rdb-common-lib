@@ -2,6 +2,7 @@ package com.jfc.rdb.postgres.repository.energy;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.Optional;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.stereotype.Repository;
@@ -14,4 +15,6 @@ public interface EnergyReadingRepository extends JpaRepository<EnergyReading, En
 
     List<EnergyReading> findByIdCircuitIdAndIdTsBetweenOrderByIdTs(
             Integer circuitId, LocalDateTime from, LocalDateTime to);
+
+    Optional<EnergyReading> findFirstByIdCircuitIdOrderByIdTsDesc(Integer circuitId);
 }
