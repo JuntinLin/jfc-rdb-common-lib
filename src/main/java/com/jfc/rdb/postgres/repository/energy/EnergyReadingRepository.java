@@ -16,5 +16,7 @@ public interface EnergyReadingRepository extends JpaRepository<EnergyReading, En
     List<EnergyReading> findByIdCircuitIdAndIdTsBetweenOrderByIdTs(
             Integer circuitId, LocalDateTime from, LocalDateTime to);
 
+    List<EnergyReading> findByIdCircuitIdAndIdTsAfterOrderByIdTsAsc(Integer circuitId, LocalDateTime ts);
+
     Optional<EnergyReading> findFirstByIdCircuitIdOrderByIdTsDesc(Integer circuitId);
 }
