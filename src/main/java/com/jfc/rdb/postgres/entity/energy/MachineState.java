@@ -20,8 +20,8 @@ public class MachineState {
     @EmbeddedId
     private MachineStatePK id;
 
-    @Column(name = "state", length = 10)
-    private String state;
+    @Column(name = "state", length = 20)
+    private String state; // RUN / STANDBY / OFF / UNDETERMINED
 
     @Column(name = "est_current")
     private BigDecimal estCurrent;

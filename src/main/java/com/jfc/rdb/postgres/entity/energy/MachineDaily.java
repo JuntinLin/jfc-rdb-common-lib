@@ -34,4 +34,7 @@ public class MachineDaily {
 
     @Column(name = "utilization")
     private BigDecimal utilization;
+
+    @Column(name = "undetermined_min")
+    private Integer undeterminedMin; // 信心度<0.7或「未判定」的分鐘數，不計入稼動率
 }
