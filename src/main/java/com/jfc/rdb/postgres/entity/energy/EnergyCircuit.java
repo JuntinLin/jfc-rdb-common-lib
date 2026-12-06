@@ -52,4 +52,7 @@ public class EnergyCircuit {
 
     @Column(name = "is_total")
     private Boolean isTotal;
+
+    @Column(name = "floor_area", length = 20)
+    private String floorArea; // 辦公室/廠房一樓/廠房二樓/廠房三樓；依迴路邏輯供電樓層分類，null=不分攤(全廠總表或避免重複計算的子項)
 }
