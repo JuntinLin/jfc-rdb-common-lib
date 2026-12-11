@@ -49,7 +49,7 @@ public interface DeliveryEstimateRepository extends JpaRepository<OebFile, OebFi
             oea.oea032,	-- 帳款客戶簡稱
             imz.imz02 as productType, --分群碼
             ima.ima09 as spl, --分群碼1 row[5]
-            ima.ima02,
+            COALESCE(NULLIF(TRIM(oeb.oeb06), ''), ima.ima02) as productName, -- row[6] 品名：訂單項次品名規格 oeb06 優先(雜項打真品名)，空則退回 ima02
             ima.ima021,
             oea.oea02,
             oeb.oeb15,
@@ -74,7 +74,8 @@ public interface DeliveryEstimateRepository extends JpaRepository<OebFile, OebFi
             occ.occud06 as custUd06,      -- row[28] 自訂欄位06
             occ03 || '-' || oca02 as customerCategory,  -- row[29]
             occ21 || '-' || geb02 as countryName,       -- row[30]
-            occ.occ04 as salesmanCode                    -- row[31] 負責業務員編號
+            occ.occ04 as salesmanCode,                   -- row[31] 負責業務員編號
+            oeb.oeb04 as productCode                      -- row[32] 料號：開頭 MISC = 無須製造/庫存，直接可出貨
         FROM oeb_file oeb
         INNER JOIN oea_file oea ON oea.oea01 = oeb.oeb01
         LEFT JOIN occ_file occ on occ.occ01 = oea.oea03
