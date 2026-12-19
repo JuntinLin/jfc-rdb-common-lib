@@ -32,10 +32,14 @@ public interface OhfRepository extends JpaRepository<OhfFile, OhfFilePK> {
     List<OhfFile> findByOhf01AndOhf02(@Param("ohf01") String ohf01, @Param("ohf02") String ohf02);
 
 	/**
-     * 依「責任人」(ohf03，主辦人員，2026-12-19使用者確認)查該員工於期間內(依客訴日期ohc02)名下的客訴單
-     * @param ohf03 責任人工號(對應form.empNo)
+     * 依「責任人」查該員工於期間內(依客訴日期ohc02)名下的客訴單。
+     * <p><b>2026-12-19 修正</b>：責任人欄位是 {@code ohf06}，不是 ohf03(主辦人員，恆填，只是案件承辦人非歸責對象)；
+     * 且責任欄位(ohf05 責任單位/ohf06 責任人/ohf07 責任類型)只在 {@code ohf02='1'}（調查結果）那筆資料有值，
+     * 查詢必加此條件——見同倉庫 {@code ComplaintAnalysisService} 的javadoc，該服務已用JdbcTemplate直查Oracle
+     * 驗證過這個對應，並指出近3年443件客訴僅106件(約24%)登記責任人，其餘空白；查無資料是常態，不是bug。
+     * @param empNo 責任人工號(對應form.empNo)
      */
-	@Query("SELECT DISTINCT f.ohcFile FROM OhfFile f WHERE f.ohf03 = :ohf03 AND f.ohcFile.ohc02 BETWEEN :start AND :end")
-    List<OhcFile> findComplaintsByResponsiblePerson(@Param("ohf03") String ohf03,
+	@Query("SELECT DISTINCT f.ohcFile FROM OhfFile f WHERE f.id.ohf02 = '1' AND f.ohf06 = :empNo AND f.ohcFile.ohc02 BETWEEN :start AND :end")
+    List<OhcFile> findComplaintsByResponsiblePerson(@Param("empNo") String empNo,
             @Param("start") Date start, @Param("end") Date end);
 }

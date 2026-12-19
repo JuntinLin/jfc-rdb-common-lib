@@ -41,12 +41,15 @@ public class OhfFile implements Serializable {
     
     @Column(name = "ohf05", length = 10)
     private String ohf05;    // 責任單位
-    
-    @Column(name = "ohf06", length = 1)
-    private String ohf06;    // No Use
-    
-    @Column(name = "ohf07", length = 1)
-    private String ohf07;    // No Use
+
+    // 官方TipTop架構文件標示「No Use」，但2026-12-16實際查Oracle資料證實公司將此欄位挪用做「責任人」工號，
+    // 只在 ohf02='1'(調查結果) 那筆有值，約24%客訴有填寫（見 kadesh ComplaintAnalysisService 的驗證說明）
+    @Column(name = "ohf06", length = 10)
+    private String ohf06;    // 責任人（挪用自官方No Use欄位，非官方文件語意）
+
+    // 同上，官方「No Use」被挪用做「責任類型」，與ohf06同樣只在ohf02='1'那筆有值
+    @Column(name = "ohf07", length = 10)
+    private String ohf07;    // 責任類型（挪用自官方No Use欄位，非官方文件語意）
 
     @OneToMany(mappedBy = "ohfFile", cascade = CascadeType.ALL)
     private List<OhgFile> ohgFiles = new ArrayList<>();
