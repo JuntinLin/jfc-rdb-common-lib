@@ -48,7 +48,8 @@ public class OhfFile implements Serializable {
     private String ohf06;    // 責任人（挪用自官方No Use欄位，非官方文件語意）
 
     // 同上，官方「No Use」被挪用做「責任類型」，與ohf06同樣只在ohf02='1'那筆有值
-    @Column(name = "ohf07", length = 10)
+    // 實際為varchar2(1)，只有3個相異值(1客戶/2內部/3供應商)，2026-12-19由lattsi以正式庫查證
+    @Column(name = "ohf07", length = 1)
     private String ohf07;    // 責任類型（挪用自官方No Use欄位，非官方文件語意）
 
     @OneToMany(mappedBy = "ohfFile", cascade = CascadeType.ALL)
