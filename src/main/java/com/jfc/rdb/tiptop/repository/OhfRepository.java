@@ -1,5 +1,6 @@
 package com.jfc.rdb.tiptop.repository;
 
+import java.util.Date;
 import java.util.List;
 import java.util.Optional;
 
@@ -8,6 +9,7 @@ import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
 
+import com.jfc.rdb.tiptop.entity.OhcFile;
 import com.jfc.rdb.tiptop.entity.OhfFile;
 import com.jfc.rdb.tiptop.entity.OhfFilePK;
 
@@ -28,4 +30,12 @@ public interface OhfRepository extends JpaRepository<OhfFile, OhfFilePK> {
      */
 	@Query("SELECT o FROM OhfFile o WHERE o.id.ohf01 = :ohf01 AND o.id.ohf02 = :ohf02")
     List<OhfFile> findByOhf01AndOhf02(@Param("ohf01") String ohf01, @Param("ohf02") String ohf02);
+
+	/**
+     * 依「責任人」(ohf03，主辦人員，2026-12-19使用者確認)查該員工於期間內(依客訴日期ohc02)名下的客訴單
+     * @param ohf03 責任人工號(對應form.empNo)
+     */
+	@Query("SELECT DISTINCT f.ohcFile FROM OhfFile f WHERE f.ohf03 = :ohf03 AND f.ohcFile.ohc02 BETWEEN :start AND :end")
+    List<OhcFile> findComplaintsByResponsiblePerson(@Param("ohf03") String ohf03,
+            @Param("start") Date start, @Param("end") Date end);
 }
