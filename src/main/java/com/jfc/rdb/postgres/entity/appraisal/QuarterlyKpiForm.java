@@ -118,6 +118,10 @@ public class QuarterlyKpiForm {
     @Column(name = "customer_complaints")
     private Integer customerComplaints;
 
+    /** 提案改善管制表「成案」件數參考，由 ProposalImportService 查詢後人工按「套用建議值」帶入 */
+    @Column(name = "proposal_count")
+    private Integer proposalCount;
+
     @Column(name = "supervisor_comment", columnDefinition = "TEXT")
     private String supervisorComment;
 
@@ -135,6 +139,7 @@ public class QuarterlyKpiForm {
         if (qualityIssues == null) qualityIssues = 0;
         if (qualityLoss == null) qualityLoss = BigDecimal.ZERO;
         if (customerComplaints == null) customerComplaints = 0;
+        if (proposalCount == null) proposalCount = 0;
     }
 
     @PreUpdate
