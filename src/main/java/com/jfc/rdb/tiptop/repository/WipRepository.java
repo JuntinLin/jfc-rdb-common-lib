@@ -403,7 +403,8 @@ ecm316	number(15,3)	工單轉出量       (-)
                 COALESCE(b.oeb15, g.ksg04, pb.oeb15, pg.ksg04) AS promisedDeliveryDate,
                 COALESCE(b.ta_oeb15, pb.ta_oeb15) AS extendedDeliveryDate,
                 d.eca02 AS workstationName,
-                c.ecm04 AS operationCode
+                c.ecm04 AS operationCode,
+                i.ima021 AS spec	-- row[33] 規格
             FROM sfb_file a
             left outer join oeb_file b on a.sfb22 = b.oeb01 and a.sfb221 = b.oeb03
             LEFT OUTER JOIN ksg_file g ON a.sfb91 = g.ksg01 AND a.sfb92 = g.ksg02
