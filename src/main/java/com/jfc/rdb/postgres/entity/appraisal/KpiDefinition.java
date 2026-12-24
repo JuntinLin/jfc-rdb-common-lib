@@ -64,6 +64,10 @@ public class KpiDefinition {
     @Column(name = "last_year_value", length = 50)
     private String lastYearValue;
 
+    /** true＝越低越好（異常/客訴/損失等反向指標），計分時用 目標/實際 計算達成率；預設 false（越高越好） */
+    @Column(name = "lower_is_better")
+    private Boolean lowerIsBetter;
+
     @Column(name = "sort_order")
     private Integer sortOrder;
 
